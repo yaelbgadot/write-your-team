@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A five-question self-assessment for product managers building an AI agent team. Get your path through the Write Your Team kit.">
+<title>Write Your Team Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one assessment column. Neutral surfaces and ink type; each step keeps one colour from the talk, used only as a small marker, the chosen answer and the results. Single light look. */
+:root{
+  /* every colour below is taken from the talk deck; borders and deeper tones are mixes of these, no new hues */
+  --bg:#F6EFE5; --surface:#FFFDF8; --ink:#1F2433; --muted:#5B6478; --purple:#3D03B8; --magenta:#B8285F;
+  --sunken:color-mix(in srgb,var(--bg) 45%,var(--surface)); --faint:var(--muted);
+  --line:color-mix(in srgb,var(--ink) 10%,var(--surface)); --line-strong:color-mix(in srgb,var(--ink) 20%,var(--surface));
+  --yellow:#FFE68C; --warn:var(--magenta); --warn-soft:#FBD4DF;
+  /* deck highlighters (--cs); --c is the same highlighter deepened with the deck ink, for borders and small marks */
+  --cs-brain:#C9F6E5;  --c-brain:color-mix(in srgb,var(--cs-brain) 45%,var(--ink));
+  --cs-cards:#FFE68C;  --c-cards:color-mix(in srgb,var(--cs-cards) 50%,var(--ink));
+  --cs-memory:#FBD4DF; --c-memory:color-mix(in srgb,var(--cs-memory) 45%,var(--ink));
+  --cs-access:#EAE4FB; --c-access:color-mix(in srgb,var(--cs-access) 40%,var(--ink));
+  --cs-loop:#FFDBBE;   --c-loop:color-mix(in srgb,var(--cs-loop) 45%,var(--ink));
+  --font:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:64px 88px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:40px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.4vw,2.75rem);font-weight:700;line-height:1.08}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.mark{}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:16px}
+header .lede{font-size:1.12rem;color:var(--muted);max-width:58ch}
+.how{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.how li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:.9rem;color:var(--muted);min-width:0}
+.how li + li{border-left:1px solid var(--line)}
+.how b{display:block;color:var(--ink);font-weight:600;font-size:.92rem}
+.how .i{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:.75rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.how{grid-template-columns:1fr}.how li + li{border-left:0;border-top:1px solid var(--line)}}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.meta{gap:20px}.meta span{font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+
+.scales{display:grid;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:18px;margin:0;min-width:0;transition:border-color .15s;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent)}
+.panel:has(input:checked){border-color:var(--line-strong)}
+.panel legend{float:left;width:100%;padding:0}
+.panel legend + *{clear:both}
+.panel-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:start}
+.panel-head .step{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--cs);padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.hl{}
+.panel-head .q{color:var(--muted);font-size:.94rem;grid-column:1;margin-top:4px}
+.state{grid-column:2;grid-row:1;font-size:.78rem;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.panel:has(input:checked) .state{color:var(--ink)}
+.state .yes,.panel:has(input:checked) .state .no{display:none}
+.panel:has(input:checked) .state .yes{display:inline}
+.panel:has(input:checked) .state::before{background:var(--purple);border-color:var(--purple)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opt{position:relative;min-width:0}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.opt label{display:grid;gap:8px;align-content:start;height:100%;padding:12px 12px 14px;min-height:84px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--sunken);transition:background .12s,border-color .12s}
+.opt .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.74rem;font-weight:600;border:1px solid var(--line-strong);color:var(--muted);background:var(--surface);font-variant-numeric:tabular-nums}
+.opt .t{font-size:.88rem;font-weight:500;line-height:1.3;color:var(--ink)}
+.opt input:hover+label{border-color:var(--line-strong);background:var(--surface)}
+.opt input:focus-visible+label{outline:2px solid var(--c);outline-offset:2px}
+.opt input:checked+label{background:var(--cs);border-color:var(--c)}
+.opt input:checked+label .n{background:var(--purple);border-color:var(--purple);color:var(--surface)}
+.opt input:checked+label .t{font-weight:600}
+@media (max-width:640px){
+  .seg{grid-template-columns:1fr;gap:6px}
+  .opt label{grid-template-columns:24px 1fr;align-items:center;gap:12px;min-height:0}
+}
+
+.report{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:24px;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent)}
+.report[hidden]{display:none}
+.report-head{padding:28px 28px 22px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.report-body{padding:28px;display:grid;gap:36px}
+.primary{border:1px solid var(--c);background:color-mix(in srgb,var(--cs) 40%,var(--surface));border-radius:8px;padding:22px;display:grid;gap:10px}
+.primary.warn{--c:var(--warn);background:var(--warn-soft)}
+.tag{justify-self:start;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.move{font-size:.92rem;color:var(--muted)}
+.move b{color:var(--ink);font-weight:700}
+.src{font-size:.82rem;color:var(--muted)}
+.src a{color:var(--purple)}
+.section{display:grid;gap:14px}
+.section-head{display:grid;gap:4px}
+.section[hidden]{display:none}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.list li .k{font-weight:600}
+@media (max-width:560px){.list li{grid-template-columns:1fr;gap:4px}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--cs);border:1px solid var(--c);margin-right:9px;vertical-align:1px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+td.score{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.pips{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-1px}
+.pips i{width:9px;height:9px;border-radius:2px;background:var(--line-strong)}
+.pips i.on{background:var(--cs);box-shadow:inset 0 0 0 1px var(--c)}
+.table-wrap{overflow-x:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:600 .88rem var(--font);padding:9px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.status{font-size:.86rem;color:var(--muted)}
+footer{border-top:1px solid var(--line-strong);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--purple)}
+.path{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.path-cols{display:grid;grid-template-columns:200px 96px minmax(0,1fr);gap:16px;font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-bottom:8px}
+.path li{display:grid;grid-template-columns:200px 96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.path .k{font-weight:600}
+.path .k small{display:block;font-weight:400;color:var(--muted);font-size:.82rem;margin-top:2px}
+.path .what{font-size:.93rem}
+.path .what code{display:inline-block;margin-top:6px;font:.78rem ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted)}
+.badge{justify-self:start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid var(--line-strong);color:var(--muted)}
+.badge.build,.badge.fix{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.badge.fix{background:var(--warn);border-color:var(--warn)}
+.badge.upgrade{background:var(--cs);border-color:var(--c);color:var(--ink)}
+.path li.skip .k,.path li.skip .what{color:var(--muted)}
+@media (max-width:640px){.path li{grid-template-columns:1fr;gap:6px}.path-cols{display:none}}
+.prompt-card{border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--sunken)}
+.prompt-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.prompt-bar span{font-size:.8rem;font-weight:600;color:var(--muted)}
+.prompt-bar button{padding:6px 12px;font-size:.82rem}
+.prompt{margin:0;white-space:pre-wrap;font:.82rem/1.6 ui-monospace,"SF Mono",Menlo,monospace;padding:16px;max-height:300px;overflow:auto;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Write Your Team · Self-assessment</span>
+    <h1>How far along is your <span class="mark">AI product team?</span></h1>
+    <p class="lede">Five questions on how your agents work today. There's no right answer: the result is your path through the Write Your Team kit.</p>
+    <ol class="how">
+      <li><span class="i">1</span><span><b>Rate five dimensions</b>Pick what's true today, not the goal.</span></li>
+      <li><span class="i">2</span><span><b>Get your path</b>Where to start, what to build, what to skip.</span></li>
+      <li><span class="i">3</span><span><b>Take it to Claude</b>Paste one prompt to work through the kit.</span></li>
+    </ol>
+  </header>
+
+  <form class="scales" id="check" novalidate></form>
+
+  <section class="report" id="report" hidden aria-labelledby="r-title">
+    <div class="report-head">
+      <span class="eyebrow">Your results</span>
+      <h2 id="r-title">How to use the kit from where you are</h2>
+      <p class="move">The kit has four folders, one per step. Your answers decide where you start, what to build, and what you can skip.</p>
+    </div>
+    <div class="report-body">
+      <div id="primary"></div>
+      <div class="section">
+        <h3>Your path through the kit</h3>
+        <div><div class="path-cols" aria-hidden="true"><span>Folder</span><span>Action</span><span>What to do</span></div>
+        <ol class="path" id="path"></ol></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>Take it to Claude</h3>
+        <p class="move">Open the kit in Claude Code, or upload its files to a Claude project, and paste this prompt. Claude works through the kit in your order, skips what you have, and shows every file before saving.</p></div>
+        <div class="prompt-card">
+          <div class="prompt-bar"><span>Your prompt</span><button type="button" id="copy">Copy prompt</button></div>
+          <pre class="prompt" id="prompt"></pre>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost" id="reset">Start over</button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>Made by Yael Gadot · <a href="https://www.linkedin.com/in/yael-gadot/" target="_blank" rel="noopener">LinkedIn</a> · ProductX 2026</span><span id="kit-link"></span></footer>
+</main>
+
+<script>
+// Set once the kit is published (e.g. "https://github.com/<account>/write-your-team"). Empty = folder names only.
+const KIT_URL = "https://github.com/yaelbgadot/write-your-team";
+
+const SCALES = [
+  { id:"brain", step:"Step 1", name:"Shared brain", q:"Do your agents know the company before they start?", folder:"1-shared-brain",
+    stops:["Starts from zero","Paste it each time","Saved project notes","One shared file","Knows what you know"],
+    up:["Write one paragraph about your company, product and users, and paste it at the start of each chat.",
+        "Save it as project notes, so you stop pasting it.",
+        "Turn it into one shared file that every agent reads. Start from the shared-brain template.",
+        "Keep it current: add key terms, hard rules and a decisions log, and update it as you work."] },
+  { id:"cards", step:"Step 2", name:"Job descriptions", q:"Does each agent know its job and what to hand back?", folder:"2-id-cards",
+    stops:["No role","A role name only","Role and format","Role, format, rules","A full persona"],
+    up:["Pick one job you'd hand to a strong colleague, and give it a role.",
+        "Define exactly what it hands back: sections, verdict, length.",
+        "Add Always and Never rules, starting with your last three corrections.",
+        "Complete the ID card: a name, the person it's modelled on, its personality, who it hands off to and what it checks in others' work."] },
+  { id:"memory", step:"Step 3", name:"Agent memory", q:"Does each agent remember what it learned last time?", folder:"3-memory",
+    stops:["Forgets every chat","You remind it","Saved chat history","Notes you update","Learns and keeps notes"],
+    up:["Keep a list of your corrections and share it at the start of each session.",
+        "Work in a saved project, so history carries over.",
+        "Keep one notes file per agent, separate from the shared brain, and update it after corrections.",
+        "Let each agent write its own notes after every correction, and review them monthly."] },
+  { id:"access", step:"Step 4", name:"Access to real work", q:"Can your agents see your tickets, docs and designs?", folder:"4-connectors",
+    stops:["Copy and paste","You upload files","One tool connected","A few tools","Works in your tools"],
+    up:["Upload the source files instead of pasting excerpts.",
+        "Connect one tool, read-only, using your own account.",
+        "Connect the tools the work lives in: tracker, docs, chat, design.",
+        "Let agents work in your tools, with anything that creates, edits or sends waiting for your approval."] },
+  { id:"loop", step:"Governance", name:"Human in the loop", q:"What happens before anything goes out?", folder:"4-connectors", loop:true,
+    stops:["Approve everything","Approve the output","Approve risky parts","Spot-check","AI runs alone"],
+    say:["You're reviewing every step, which makes you the bottleneck. Set two or three approval gates and review the output there instead.",
+         "A sound default: agents draft, nothing goes out without your explicit approval. Write that rule into every job description.",
+         "Define \"risky\" explicitly in every job description. Anything that creates, edits or sends should count.",
+         "Spot-checks miss errors. If agents can write to your tools, move to approving the output.",
+         "Nothing should go out without your approval. Remove write access from agents that run in the background, then approve the output."] }
+];
+
+// What to do in each folder of the kit, by mode. Levels 1–2 = build, 3 = upgrade, 4 = tune, 5 = skip.
+const KIT = {
+  brain:{ files:"GUIDE.md, CLAUDE.md template",
+    build:"Read GUIDE.md, copy the CLAUDE.md template, and let Claude interview you to fill it in.",
+    upgrade:"Move your notes into the CLAUDE.md template, and add what's missing: hard rules, key terms, a decisions log.",
+    tune:"Go through \"Signs it's not working\" in GUIDE.md and fix what applies.",
+    skip:"You have this. Come back if agents give generic answers." },
+  cards:{ files:"GUIDE.md, TEMPLATE.md, one example",
+    build:"Read GUIDE.md, do \"Find your roles\", then write one ID card from TEMPLATE.md.",
+    upgrade:"Add what your cards are missing from TEMPLATE.md: Always and Never, who it hands off to, what it checks in others' work.",
+    tune:"Ask each agent the three questions in \"Check it works\". Rewrite any card that gets a vague answer.",
+    skip:"You have this. Come back when you add a new agent." },
+  memory:{ files:"GUIDE.md, TEMPLATE.md, one example",
+    build:"Read GUIDE.md and create one memory file per agent from TEMPLATE.md, seeded with corrections you've already given.",
+    upgrade:"Move your notes into one file per agent, separate from the shared brain, and connect it so it loads every run.",
+    tune:"Ask each agent to quote its last lesson. Move any lesson that repeats three times into its ID card.",
+    skip:"You have this. Read each agent's memory once a month." },
+  access:{ files:"GUIDE.md",
+    build:"Read GUIDE.md. Connect one tool, read-only, with your own account, and run the check.",
+    upgrade:"Fill in the access map, connect the rest of your tools, and lock writing for agents that run in the background.",
+    tune:"Test the lock: ask a background agent to create a ticket. It should fail.",
+    skip:"You have this. Re-test the lock when you add a tool." }
+};
+const MODE = ["build","build","upgrade","tune","skip"];
+const MODE_LABEL = {build:"Build", upgrade:"Upgrade", tune:"Tune", skip:"Skip", fix:"Fix first", keep:"Keep"};
+// The Go rule lives in the ID cards (Never list) and the connectors guide (the lock).
+const LOOP = [
+  {mode:"upgrade", text:"Approving every step makes you the bottleneck. In each ID card, set two or three points where drafts come to you, and approve the output there."},
+  {mode:"keep",    text:"Keep it. Make sure every ID card's Never list says: never create, edit or send without an explicit Go."},
+  {mode:"upgrade", text:"Write down what counts as risky in every ID card's Never list. Anything that creates, edits or sends counts."},
+  {mode:"fix",     text:"Spot-checks miss things. Add the Go rule to every ID card and lock writing for background agents (4-connectors) before you build further."},
+  {mode:"fix",     text:"Add the Go rule to every ID card and lock writing for background agents (4-connectors) before you build anything else."}
+];
+
+const form = document.getElementById("check");
+const KEY = "wyt-check-v3";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { answers = {}; }
+const col = s => `--c:var(--c-${s.id});--cs:var(--cs-${s.id})`;
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+SCALES.forEach(s=>{
+  const fs = document.createElement("fieldset");
+  fs.className = "panel";
+  fs.setAttribute("style", col(s));
+  fs.innerHTML = `<legend><div class="panel-head"><div><span class="step">${s.step}</span><h3><span class="hl">${s.name}</span></h3></div><span class="state"><span class="no">Not answered</span><span class="yes">Answered</span></span><span class="q">${esc(s.q)}</span></div></legend>
+    <div class="seg">${s.stops.map((t,i)=>`<div class="opt"><input type="radio" name="${s.id}" id="${s.id}-${i}" value="${i}" ${answers[s.id]===i?"checked":""}>
+      <label for="${s.id}-${i}"><span class="n">${i+1}</span><span class="t">${esc(t)}</span></label></div>`).join("")}</div>`;
+  form.appendChild(fs);
+});
+
+form.addEventListener("change", e=>{
+  if(!SCALES.some(s=>s.id===e.target.name)) return;
+  const was = done();
+  answers[e.target.name] = Number(e.target.value);
+  try{ localStorage.setItem(KEY, JSON.stringify(answers)); }catch(err){}
+  render();
+  if(!was && done()) document.getElementById("report").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+function done(){ return SCALES.every(s=>answers[s.id]!==undefined); }
+function src(s){ return KIT_URL ? `<a href="${KIT_URL}/tree/main/${s.folder}" target="_blank" rel="noopener">${s.folder}</a>` : s.folder; }
+
+function path(){
+  const a = answers;
+  const steps = SCALES.slice(0,4).map(s=>{ const mode = MODE[a[s.id]]; return {s, mode, text:KIT[s.id][mode]}; });
+  const loop = {s:SCALES[4], ...LOOP[a.loop]};
+  // Start here: the Go rule if it's unsafe; otherwise the first step, in kit order, that needs building or upgrading; otherwise the first to tune.
+  let start = loop.mode==="fix" ? loop
+    : steps.find(x=>x.mode==="build"||x.mode==="upgrade") || steps.find(x=>x.mode==="tune") || null;
+  return {steps, loop, start};
+}
+
+function render(){
+  const n = SCALES.filter(s=>answers[s.id]!==undefined).length;
+  const rep = document.getElementById("report");
+  if(n<5){ rep.hidden = true; return; }
+  rep.hidden = false;
+
+  const {steps, loop, start} = path();
+  const p = document.getElementById("primary");
+  if(start){
+    const s = start.s, lvl = answers[s.id];
+    const fold = s.loop ? "2-id-cards and 4-connectors" : src(s);
+    p.innerHTML = `<div class="primary${start.mode==="fix"?" warn":""}" style="${col(s)}">
+      <span class="tag">${start.mode==="fix"?"Fix first":"Start here"} · ${s.loop?"The Go rule":s.step}</span>
+      <h2>${s.loop?"Human in the loop":"Open "+fold}</h2>
+      <p class="move">You're at <b>${esc(s.stops[lvl])}</b>${s.loop?"":`. Next: <b>${esc(s.stops[lvl+1])}</b>`}</p>
+      <p>${esc(start.text)}</p>
+      <p class="src">Then follow your path below.</p></div>`;
+  } else {
+    p.innerHTML = `<div class="primary" style="${col(SCALES[0])}"><span class="tag">You're set up</span><h2>Use the kit as a checklist</h2>
+      <p>You already have all four steps in place. Use each guide's "Signs it's not working" list once a month to keep the team sharp.</p></div>`;
+  }
+
+  const rows = steps.map(x=>({...x, folder:x.s.folder, files:KIT[x.s.id].files}))
+    .concat([{...loop, folder:"The Go rule", files:"2-id-cards (Never list) · 4-connectors (the lock)"}]);
+  document.getElementById("path").innerHTML = rows.map(r=>`<li class="${r.mode}" style="${col(r.s)}">
+    <span class="k"><span class="dot"></span>${esc(r.folder)}<small>${esc(r.s.stops[answers[r.s.id]])} · ${answers[r.s.id]+1}/5</small></span>
+    <span class="badge ${r.mode}">${MODE_LABEL[r.mode]}</span>
+    <span class="what">${esc(r.text)}<br><code>${esc(r.files)}</code></span></li>`).join("");
+
+  document.getElementById("prompt").textContent = promptText();
+}
+
+// Turn the reader-facing text ("you") into the user's voice for the prompt ("I/me").
+const firstPerson = t => t.replace(/let Claude interview you/g,"interview me").replace(/\byou've\b/g,"I've").replace(/\byou (build|add|have)\b/g,"I $1").replace(/\bYou\b/g,"I").replace(/\byour\b/g,"my").replace(/\byou\b/g,"me");
+function promptText(){
+  const {steps, loop, start} = path();
+  const order = steps.filter(x=>x.mode!=="skip");
+  const lines = [
+    `I'm setting up an AI product team with the Write Your Team kit (${KIT_URL}). It has four folders, one per step: 1-shared-brain, 2-id-cards, 3-memory, 4-connectors. Each has a GUIDE.md and a template.`,
+    "",
+    "Where I am today (from the self-assessment, 1 to 5):",
+    ...SCALES.map(s=>`- ${s.name}: ${answers[s.id]+1}/5, "${s.stops[answers[s.id]]}"`),
+    "",
+    "Walk me through the kit in this order:",
+    ...(loop.mode==="fix" ? [`- First, the Go rule: ${firstPerson(loop.text)}`] : []),
+    ...order.map((x,i)=>`- ${x.s.folder} (${MODE_LABEL[x.mode]}): ${firstPerson(x.text)}`),
+    ...steps.filter(x=>x.mode==="skip").map(x=>`- Skip ${x.s.folder}: I already have this.`),
+    ...(loop.mode!=="fix" ? [`- Throughout: ${firstPerson(loop.text)}`] : []),
+    "",
+    "How to work with me:",
+    "- For each step, read that folder's GUIDE.md first, then interview me a few questions at a time.",
+    "- Where I already have something, ask me to paste it and improve it rather than starting over.",
+    "- Keep it about my company, my roles and my names. Don't assume a team structure.",
+    "- Show me every file before saving it, and don't save, create or send anything until I say go."
+  ];
+  return lines.join("\n");
+}
+
+document.getElementById("copy").addEventListener("click", async ()=>{
+  const st = document.getElementById("status");
+  try { await navigator.clipboard.writeText(promptText()); st.textContent = "Prompt copied."; }
+  catch(e){
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("prompt"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    st.textContent = "Copy isn't available here. The prompt is selected; press Cmd+C or Ctrl+C.";
+  }
+});
+document.getElementById("reset").addEventListener("click", ()=>{
+  answers = {}; try{ localStorage.removeItem(KEY); }catch(e){}
+  form.querySelectorAll("input").forEach(i=>i.checked=false);
+  document.getElementById("status").textContent = ""; render();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+if(KIT_URL) document.getElementById("kit-link").innerHTML = `<a href="${KIT_URL}" target="_blank" rel="noopener">Get the kit</a>`;
+render();
+</script>
+</body>
+</html>
