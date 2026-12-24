@@ -28,17 +28,22 @@ _Last reviewed: {{date}}_
 |---|---|---|
 | {{…}} | {{…}} | {{…}} |
 
-## 5. Hard rules (every spec, no exceptions)
+## 5. People
+| Who | Role or team | Decides / ask them about |
+|---|---|---|
+| {{name or role}} | {{…}} | {{…}} |
+
+## 6. Hard rules (every spec, no exceptions)
 - {{e.g. Permissions are checked on the server, never only in the UI}}
 - {{e.g. Every screen works on a 13-inch laptop without scrolling sideways}}
 - {{e.g. No personal health data in tickets, docs or screenshots}}
 
-## 6. Key terms
+## 7. Key terms
 | Use | Means | Never say |
 |---|---|---|
 | {{workspace}} | {{a customer's separate environment}} | {{site, tenant}} |
 
-## 7. How we write
+## 8. How we write
 - **Constraints first:** before drafting, list the hard limits and key terms, and get them confirmed.
 - **Match the level of detail asked for.** Two simple stories means two simple stories.
 - **Plain language.** "Records who opened it and when", not "attributable session".
@@ -46,14 +51,14 @@ _Last reviewed: {{date}}_
 - **Now vs later.** Future work is labelled and never appears in this release's acceptance criteria.
 - {{house formats: where your PRD / story templates live}}
 
-## 8. Brand voice (anything a customer or user reads)
+## 9. Brand voice (anything a customer or user reads)
 - **Sounds like:** {{e.g. precise, every claim has a number}}
 - **Never:** {{banned words}}
 
-## 9. Decisions log (add rows, never rewrite)
+## 10. Decisions log (add rows, never rewrite)
 | Date | Decision | Why | Replaces |
 |---|---|---|---|
 | {{date}} | {{…}} | {{…}} | {{…}} |
 
-## 10. Open questions (each has an owner)
+## 11. Open questions (each has an owner)
 - {{question}}. *Owner: {{name}}, by {{date}}.*

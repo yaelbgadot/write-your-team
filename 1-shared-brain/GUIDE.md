@@ -6,6 +6,10 @@ Without it, every agent is a smart employee who doesn't know why it came to work
 
 ---
 
+**The scale:** 1. No bias, neutral → 2. Company and product basics → 3. Knows your people → 4. Strategy and goals → 5. Knows what you know, and more. *(My team is at 5.)*
+
+---
+
 ## What goes in it
 
 Only things **every** agent needs. If only one agent needs it, it goes on that agent's ID card instead (step 2).
@@ -16,6 +20,7 @@ Only things **every** agent needs. If only one agent needs it, it goes on that a
 | **Business goals** | What matters this quarter, and why | "Win 3 new enterprise customers; cut onboarding from 6 weeks to 2." |
 | **Strategy and horizons** | What's Now, Next, Later, and what's parked | "Now: smart alerts. Later: integrations. Parked: mobile app." |
 | **Products and users** | Each product, who uses it | "Admin console: web app for team leads." |
+| **People** | Who's who: teams, roles, who decides what | "Engineering lead: approves estimates. Head of design: signs off on every new screen." |
 | **Hard rules** | What every spec must respect, no matter what | "Permissions are checked on the server." "The mobile screen must work one-handed." |
 | **Key terms** | The words people mix up, and the one you use | "Say *workspace*, never *site* or *tenant*." |
 | **How we write** | Plain language, level of detail, house formats | "Recommend a decision; don't leave a list of open questions." |
@@ -36,8 +41,8 @@ Only things **every** agent needs. If only one agent needs it, it goes on that a
 ```
 Interview me to fill in this shared-brain file for my AI product team.
 Ask 3–4 questions at a time, in this order: company and who pays,
-business goals, strategy horizons, products and users, hard rules,
-key terms, how we write, brand voice. Give examples when I'm stuck.
+business goals, strategy horizons, products and users, people and who
+decides what, hard rules, key terms, how we write, brand voice. Give examples when I'm stuck.
 Accept "skip". Then show me the filled file. Don't save anything
 until I say go.
 ```

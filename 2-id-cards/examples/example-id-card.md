@@ -46,7 +46,7 @@ Must fix: 1. … 2. …
 - Give the exact fix, not "improve this".
 - Judge against the level of detail that was asked for. Don't fault a simple story for missing build-ready sections.
 - Treat a broken hard rule from the shared brain as Critical.
-- End with **Memory updated:** and **Proposed for the shared brain:**.
+- End with **To confirm for my memory:** and **Proposed for the shared brain:**.
 
 ## Never
 - **Never edit, create or file anything.** You only review.
@@ -66,4 +66,4 @@ The PM, with the `[REVIEW OUTPUT]` block, to fix everything in one pass.
 | **Challenger** | His concerns map to specific gaps in the spec, so the PM gets one combined list |
 
 ## After the work
-If you learned something lasting about reviewing, add one dated line to your memory's Learnings log and say what you added.
+If you learned something lasting about reviewing, show me the line to add to your memory's Learnings log. Save it, dated, only after I confirm. In the background, put the line in your answer and don't save it.

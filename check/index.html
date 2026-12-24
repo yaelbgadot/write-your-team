@@ -187,63 +187,45 @@ footer a{color:var(--purple)}
 const KIT_URL = "https://github.com/yaelbgadot/write-your-team";
 
 const SCALES = [
-  { id:"brain", step:"Step 1", name:"Shared brain", q:"Do your agents know the company before they start?", folder:"1-shared-brain",
-    stops:["Starts from zero","Paste it each time","Saved project notes","One shared file","Knows what you know"],
-    up:["Write one paragraph about your company, product and users, and paste it at the start of each chat.",
-        "Save it as project notes, so you stop pasting it.",
-        "Turn it into one shared file that every agent reads. Start from the shared-brain template.",
-        "Keep it current: add key terms, hard rules and a decisions log, and update it as you work."] },
+  { id:"brain", step:"Step 1", name:"The shared brain", q:"How well do your agents know your company and product?", folder:"1-shared-brain",
+    stops:["No bias, neutral","Company and product basics","Knows your people","Strategy and goals","Knows what you know, and more"] },
   { id:"cards", step:"Step 2", name:"Job descriptions", q:"Does each agent know its job and what to hand back?", folder:"2-id-cards",
-    stops:["No role","A role name only","Role and format","Role, format, rules","A full persona"],
-    up:["Pick one job you'd hand to a strong colleague, and give it a role.",
-        "Define exactly what it hands back: sections, verdict, length.",
-        "Add Always and Never rules, starting with your last three corrections.",
-        "Complete the ID card: a name, the person it's modelled on, its personality, who it hands off to and what it checks in others' work."] },
-  { id:"memory", step:"Step 3", name:"Agent memory", q:"Does each agent remember what it learned last time?", folder:"3-memory",
-    stops:["Forgets every chat","You remind it","Saved chat history","Notes you update","Learns and keeps notes"],
-    up:["Keep a list of your corrections and share it at the start of each session.",
-        "Work in a saved project, so history carries over.",
-        "Keep one notes file per agent, separate from the shared brain, and update it after corrections.",
-        "Let each agent write its own notes after every correction, and review them monthly."] },
-  { id:"access", step:"Step 4", name:"Access to real work", q:"Can your agents see your tickets, docs and designs?", folder:"4-connectors",
-    stops:["Copy and paste","You upload files","One tool connected","A few tools","Works in your tools"],
-    up:["Upload the source files instead of pasting excerpts.",
-        "Connect one tool, read-only, using your own account.",
-        "Connect the tools the work lives in: tracker, docs, chat, design.",
-        "Let agents work in your tools, with anything that creates, edits or sends waiting for your approval."] },
-  { id:"loop", step:"Governance", name:"Human in the loop", q:"What happens before anything goes out?", folder:"4-connectors", loop:true,
-    stops:["Approve everything","Approve the output","Approve risky parts","Spot-check","AI runs alone"],
-    say:["You're reviewing every step, which makes you the bottleneck. Set two or three approval gates and review the output there instead.",
-         "A sound default: agents draft, nothing goes out without your explicit approval. Write that rule into every job description.",
-         "Define \"risky\" explicitly in every job description. Anything that creates, edits or sends should count.",
-         "Spot-checks miss errors. If agents can write to your tools, move to approving the output.",
-         "Nothing should go out without your approval. Remove write access from agents that run in the background, then approve the output."] }
+    stops:["Generalist agent","Has a focus","Focus and work format","Has defined tasks","Task-specific agent"] },
+  { id:"memory", step:"Step 3", name:"Memory", q:"Does your agent remember what it learned?", folder:"3-memory",
+    stops:["Holds and carries any preset data from the model","Chat memory","A memory file for a specific task","Learns and keeps notes","Confirms what it learned, then saves it"] },
+  { id:"access", step:"Step 4", name:"Access to real work", q:"How much of your work can your agents see and manage?", folder:"4-connectors",
+    stops:["Restricted access","You upload files","Connected to your tools","Works inside your tools","Works end to end in your system"] },
+  { id:"loop", step:"Governance", name:"You in the loop", q:"What happens before anything goes out?", folder:"4-connectors", loop:true,
+    stops:["Approve everything","Approve the output","Approve risky parts","Spot-check","AI runs alone"] }
 ];
 
 // What to do in each folder of the kit, by mode. Levels 1–2 = build, 3 = upgrade, 4 = tune, 5 = skip.
 const KIT = {
   brain:{ files:"GUIDE.md, CLAUDE.md template",
     build:"Read GUIDE.md, copy the CLAUDE.md template, and let Claude interview you to fill it in.",
-    upgrade:"Move your notes into the CLAUDE.md template, and add what's missing: hard rules, key terms, a decisions log.",
-    tune:"Go through \"Signs it's not working\" in GUIDE.md and fix what applies.",
+    upgrade:"Move what you have into the CLAUDE.md template, and add what's missing: strategy and goals, hard rules, key terms.",
+    tune:"Add key terms and a decisions log if they're missing. Then go through \"Signs it's not working\" in GUIDE.md and fix what applies.",
     skip:"You have this. Come back if agents give generic answers." },
   cards:{ files:"GUIDE.md, TEMPLATE.md, one example",
-    build:"Read GUIDE.md, do \"Find your roles\", then write one ID card from TEMPLATE.md.",
+    build:"Read GUIDE.md, do \"Find your roles\", then write one job description (an ID card) from TEMPLATE.md.",
     upgrade:"Add what your cards are missing from TEMPLATE.md: Always and Never, who it hands off to, what it checks in others' work.",
     tune:"Ask each agent the three questions in \"Check it works\". Rewrite any card that gets a vague answer.",
     skip:"You have this. Come back when you add a new agent." },
   memory:{ files:"GUIDE.md, TEMPLATE.md, one example",
     build:"Read GUIDE.md and create one memory file per agent from TEMPLATE.md, seeded with corrections you've already given.",
-    upgrade:"Move your notes into one file per agent, separate from the shared brain, and connect it so it loads every run.",
-    tune:"Ask each agent to quote its last lesson. Move any lesson that repeats three times into its ID card.",
+    upgrade:"Turn your task file into one memory file per agent, separate from the shared brain, and connect it so it loads every run.",
+    tune:"Have each agent confirm a lesson with you before saving it. Move any lesson that repeats three times into its ID card.",
     skip:"You have this. Read each agent's memory once a month." },
   access:{ files:"GUIDE.md",
     build:"Read GUIDE.md. Connect one tool, read-only, with your own account, and run the check.",
-    upgrade:"Fill in the access map, connect the rest of your tools, and lock writing for agents that run in the background.",
+    upgrade:"Fill in the access map, connect any tools still missing, and lock writing for agents that run in the background.",
     tune:"Test the lock: ask a background agent to create a ticket. It should fail.",
-    skip:"You have this. Re-test the lock when you add a tool." }
+    open:"Check what can go out without you. Every create, edit or send should wait for your Go, and background agents shouldn't be able to write at all." }
 };
 const MODE = ["build","build","upgrade","tune","skip"];
+// Working end to end is not a finish line: level 5 of access gets a safety check, not a skip.
+const stepMode = (s,l) => s.id==="access" && l===4 ? "tune" : MODE[l];
+const stepText = (s,l) => s.id==="access" && l===4 ? KIT.access.open : KIT[s.id][MODE[l]];
 const MODE_LABEL = {build:"Build", upgrade:"Upgrade", tune:"Tune", skip:"Skip", fix:"Fix first", keep:"Keep"};
 // The Go rule lives in the ID cards (Never list) and the connectors guide (the lock).
 const LOOP = [
@@ -255,7 +237,7 @@ const LOOP = [
 ];
 
 const form = document.getElementById("check");
-const KEY = "wyt-check-v3";
+const KEY = "wyt-check-v4";
 let answers = {};
 try { answers = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { answers = {}; }
 const col = s => `--c:var(--c-${s.id});--cs:var(--cs-${s.id})`;
@@ -285,7 +267,7 @@ function src(s){ return KIT_URL ? `<a href="${KIT_URL}/tree/main/${s.folder}" ta
 
 function path(){
   const a = answers;
-  const steps = SCALES.slice(0,4).map(s=>{ const mode = MODE[a[s.id]]; return {s, mode, text:KIT[s.id][mode]}; });
+  const steps = SCALES.slice(0,4).map(s=>{ return {s, mode:stepMode(s,a[s.id]), text:stepText(s,a[s.id])}; });
   const loop = {s:SCALES[4], ...LOOP[a.loop]};
   // Start here: the Go rule if it's unsafe; otherwise the first step, in kit order, that needs building or upgrading; otherwise the first to tune.
   let start = loop.mode==="fix" ? loop
@@ -306,8 +288,8 @@ function render(){
     const fold = s.loop ? "2-id-cards and 4-connectors" : src(s);
     p.innerHTML = `<div class="primary${start.mode==="fix"?" warn":""}" style="${col(s)}">
       <span class="tag">${start.mode==="fix"?"Fix first":"Start here"} · ${s.loop?"The Go rule":s.step}</span>
-      <h2>${s.loop?"Human in the loop":"Open "+fold}</h2>
-      <p class="move">You're at <b>${esc(s.stops[lvl])}</b>${s.loop?"":`. Next: <b>${esc(s.stops[lvl+1])}</b>`}</p>
+      <h2>${s.loop?"You in the loop":"Open "+fold}</h2>
+      <p class="move">You're at <b>${esc(s.stops[lvl])}</b>${s.loop||(s.id==="access"&&lvl>=3)?"":`. Next: <b>${esc(s.stops[lvl+1])}</b>`}</p>
       <p>${esc(start.text)}</p>
       <p class="src">Then follow your path below.</p></div>`;
   } else {
@@ -326,7 +308,7 @@ function render(){
 }
 
 // Turn the reader-facing text ("you") into the user's voice for the prompt ("I/me").
-const firstPerson = t => t.replace(/let Claude interview you/g,"interview me").replace(/\byou've\b/g,"I've").replace(/\byou (build|add|have)\b/g,"I $1").replace(/\bYou\b/g,"I").replace(/\byour\b/g,"my").replace(/\byou\b/g,"me");
+const firstPerson = t => t.replace(/let Claude interview you/g,"interview me").replace(/\byou've\b/g,"I've").replace(/\byou (build|add|have)\b/g,"I $1").replace(/\bYou\b/g,"I").replace(/\byour\b/g,"my").replace(/\byou\b/g,"me").replace("Find my roles","Find your roles");
 function promptText(){
   const {steps, loop, start} = path();
   const order = steps.filter(x=>x.mode!=="skip");

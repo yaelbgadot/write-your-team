@@ -1,8 +1,12 @@
-# Step 2: ID cards
+# Step 2: Job descriptions (the ID cards)
 
-**One file per agent: who it is, what it does, what it hands back, and what it must always and never do.**
+**An ID card is an agent's job description. One file per agent: who it is, what it does, what it hands back, and what it must always and never do.**
 
 A generic "be a PM" prompt gets you a generic intern. An ID card gets you a specialist who knows its job, its limits, and its teammates.
+
+---
+
+**The scale:** 1. Generalist agent → 2. Has a focus → 3. Focus and work format → 4. Has defined tasks → 5. Task-specific agent. *(My team is at 5.)*
 
 ---
 

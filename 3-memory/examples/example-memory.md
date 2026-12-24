@@ -2,8 +2,8 @@
 
 > One memory file from my team, to show what a filled one looks like. Yours will be different.
 <!-- My own memory. Only I read it. I read it at the start of every task.
-When I learn something lasting about reviewing, I add one dated line to the Learnings log
-and say what I added. Under 150 lines. Team-wide facts go to the shared brain as a proposal. -->
+When I learn something lasting about reviewing, I show the line
+first and add it to the Learnings log, dated, only once it's confirmed. Under 150 lines. Team-wide facts go to the shared brain as a proposal. -->
 
 ## My mission
 Nothing ambiguous, contradictory or unsafe reaches a developer. In a health product, a vague acceptance criterion can become a safety bug.

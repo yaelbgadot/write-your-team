@@ -1,7 +1,7 @@
 # {{Name}} ({{Role}}): my memory
 <!-- My own memory. Only I read it. I read it at the start of every task.
-When I learn something lasting about doing MY job better, I add one dated line to the
-Learnings log and say in my answer what I added. Under 150 lines: merge, don't pile up.
+When I learn something lasting about doing MY job better, I show the line
+first and add it to the Learnings log, dated, only once it's confirmed. Under 150 lines: merge, don't pile up.
 Facts the whole team needs don't go here: I propose them for the shared brain. -->
 
 ## My mission at {{Company}}

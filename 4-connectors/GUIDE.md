@@ -1,8 +1,12 @@
-# Step 4: Connectors
+# Step 4: Access to real work (connectors)
 
-**Access to your real work: Jira, Confluence, Slack, Figma, Drive, you name it.**
+**Connect your agents to where the work happens: Jira, Confluence, Slack, Figma, Drive, you name it.**
 
 Without connectors, you copy and paste everything in, and the agents work from whatever you remembered to paste. With them, an agent can read every engineering comment on a ticket, check that a cited ticket still exists, or start from the real screen.
+
+---
+
+**The scale:** 1. Restricted access → 2. You upload files → 3. Connected to your tools → 4. Works inside your tools → 5. Works end to end in your system. *(My team is at 4.)* Level 5 isn't the goal unless you still approve what goes out.
 
 ---
 
@@ -25,13 +29,6 @@ One row per agent on your team. Start with **Read** everywhere, and add **write 
 | {{…}} | | | | | |
 
 **Rule of thumb:** agents that check or research only read. Only the agents that produce something you'll file get write access, and only in your own session, after your Go.
-
----|---|---|---|---|---|---|
-| **Tracker** (Jira / Linear) | Read | Read | Read · write after Go | Read | Read | Read · write after Go |
-| **Docs** (Confluence / Notion) | Read | Read | Read · write after Go | Read | Read | Read |
-| **Chat** (Slack / Teams) | Read | Read | – | – | – | – |
-| **Design** (Figma) | Read | – | Read | Read | – | Read · write after Go |
-| **Web** | ✅ | ✅ | – | – | ✅ | – |
 
 ---
 
@@ -78,7 +75,9 @@ Then test the lock. Ask a background agent to create a ticket. **It should be un
 
 ---
 
-## The rule that holds it all together
+## You in the loop: the rule that holds it all together
+
+**The scale:** 1. Approve everything → 2. Approve the output → 3. Approve risky parts → 4. Spot-check → 5. AI runs alone. *(My team is at 2.)*
 
 > **Nothing goes out before you say Go.**
 

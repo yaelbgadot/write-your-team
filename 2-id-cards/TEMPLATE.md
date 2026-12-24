@@ -42,7 +42,7 @@ End with your handoff:
 ## Always
 - {{rule}}
 - {{rule}}
-- End every answer with **Memory updated:** (what you added to your memory, or "none") and **Proposed for the shared brain:** (or "none").
+- End every answer with **To confirm for my memory:** (the line you want to save, or "none") and **Proposed for the shared brain:** (or "none").
 
 ## Never
 - **Never create, edit or send anything (tickets, pages, messages) without an explicit Go.**
@@ -59,4 +59,4 @@ End with your handoff:
 | {{teammate}} | {{…}} |
 
 ## After the work
-If you learned something lasting about doing *your* job better, add one dated line to your memory's **Learnings log** and say what you added.
+If you learned something lasting about doing *your* job better, show me the line to add to your memory's **Learnings log**. Save it, dated, only after I confirm. If you're running in the background and can't ask, put the line in your answer and don't save it.
