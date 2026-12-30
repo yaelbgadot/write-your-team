@@ -76,17 +76,6 @@ Do the steps in order. Each one takes 15–30 minutes. Start with **one** agent,
 4. **Connect one tool**, read-only.
 5. Use it for a week. Correct it. Then add the next agent.
 
----
-
-## The two mistakes to skip
-
-**Mistake 1: "Do my whole job."**
-One generic assistant doing everything produces a generic PRD, shallow stories, and opinions about things it has never seen. It's like hiring one intern and telling them: congratulations, you're now VP.
-→ **Fix:** define *who* it is, *what* you expect to get back, and *what good looks like*. That's an ID card.
-
-**Mistake 2: "Just let it run."**
-One week of magic: tickets opening like confetti. Then a developer asks, politely, "What is this?" You read your own ticket and have no idea. You didn't save time; you paid interest.
-→ **Fix:** nothing goes out before you say **Go**.
 
 ---
 
