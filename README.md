@@ -2,9 +2,9 @@
 
 **Your team is already there. You just need to write it.**
 
-This is how one product manager writing requirements for five engineering teams built a team of AI agents, each with one job she chose. They work with each other and with her, directly in Jira, Confluence, Slack and Figma, and nothing goes out before she says **Go**.
+Your agent team is a group of AI agents that work alongside you. Each one has a single job, and you choose what it is. They work with each other and with you. Underneath, it's mostly very well-written text.
 
-No magic. Mostly very well-written text.
+This is how one product manager, writing requirements for five engineering teams, built hers. Take this and build yours!
 
 ---
 
