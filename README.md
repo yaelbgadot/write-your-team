@@ -76,7 +76,6 @@ Do the steps in order. Each one takes 15–30 minutes. Start with **one** agent,
 4. **Connect one tool**, read-only.
 5. Use it for a week. Correct it. Then add the next agent.
 
-
 ---
 
 ## What's in this folder
